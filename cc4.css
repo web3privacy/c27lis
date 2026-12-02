@@ -370,3 +370,206 @@ img[alt="2027 Theme"] {
 #previous-events .testimonials-title {
   margin-bottom: 2rem;
 }
+
+/*
+ * One glass look for every panel that sits on the pattern. The blur is baked into
+ * BG_TILE_BLUR.png because browsers do not apply backdrop-filter reliably far down
+ * the page. The hero plates sit on a photo and keep backdrop-filter.
+ */
+.bg-white\/\[0\.07\],
+.bg-white\/7,
+.testimonial-card,
+.location-card,
+.faq-item,
+.community-person-card,
+.cc4-glass:not(.cc4-hero-logo):not(.cc4-hero-text),
+.cc4-glass-chip,
+.testimonials-title,
+.team-member,
+.team-showcase-title,
+.community-subtitle,
+.cta-partner-description,
+#week-roadmap .wr-head,
+#week-roadmap .wr-card,
+#community-showcase .community-carousel-wrap {
+  background: linear-gradient(var(--cc4-panel), var(--cc4-panel)),
+    url("./img/cc4_assets/BG_TILE_BLUR.png") repeat top left / 246px 246px !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.hover\:bg-white\/10:hover,
+.testimonial-card:hover {
+  background: linear-gradient(var(--cc4-panel-hover), var(--cc4-panel-hover)),
+    url("./img/cc4_assets/BG_TILE_BLUR.png") repeat top left / 246px 246px !important;
+}
+#community-showcase .community-carousel-wrap {
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+}
+
+/* Title and intro text share a single glass plate */
+.cc4-plate-group,
+#community-showcase .community-headline.cc4-plate-group {
+  width: fit-content;
+  max-width: calc(100% - 2rem);
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0.75rem 2rem 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 24px;
+  background: linear-gradient(var(--cc4-panel), var(--cc4-panel)),
+    url("./img/cc4_assets/BG_TILE_BLUR.png") repeat top left / 246px 246px;
+}
+.cc4-plate-group > .testimonials-title,
+.cc4-plate-group > .cc4-glass-chip,
+#community-showcase .cc4-plate-group > .community-subtitle {
+  background: none !important;
+  border: 0 !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+}
+.cc4-plate-group > .testimonials-title {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+}
+#community-showcase .cc4-plate-group > .community-subtitle {
+  margin-top: 0;
+}
+.cc4-plate-group > .testimonials-title {
+  margin-bottom: 1.25rem !important;
+}
+
+/* Testimonial author role: readable on the grey panels (was dark navy-grey) */
+.testimonial-card .author-title {
+  color: var(--cc4-accent) !important;
+  font-weight: 400;
+}
+.testimonial-card .author-avatar {
+  border-color: var(--cc4-accent);
+}
+
+/* "Show More" uses the same pill style as the other buttons */
+#testimonials-show-more-btn {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  min-width: 15rem;
+  min-height: 3rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0.5rem 1.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cc4-accent);
+  color: var(--cc4-ink);
+  font-size: 1rem;
+  cursor: pointer;
+}
+#testimonials-show-more-btn:hover {
+  background: #8fdcea;
+  color: var(--cc4-ink);
+}
+
+/* Community cards stand on their own: no outer panel around the carousel */
+#community-showcase .community-carousel-wrap {
+  background: none !important;
+  border: 0 !important;
+  padding: 0;
+}
+
+/* Volunteer call to action: intro, button and note share one plate */
+.cc4-apply {
+  padding: 1.5rem 2rem !important;
+}
+.cc4-apply > .cc4-glass-chip {
+  margin: 0 auto !important;
+}
+.cc4-apply > .team-badge {
+  margin-top: 1.25rem;
+  margin-bottom: 1rem !important;
+}
+
+/* Small label above a heading: plain accent text, not a button */
+.cc4-kicker {
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--cc4-accent);
+  padding-top: 0.25rem;
+  margin-bottom: 0.5rem;
+}
+.testimonials-header.cc4-plate-group > .testimonials-title {
+  margin-bottom: 0 !important;
+}
+.testimonials-header.cc4-plate-group {
+  margin-bottom: 2.5rem !important;
+}
+
+/* Fully rounded, like the other buttons */
+#community-showcase .community-explore {
+  border-radius: 999px !important;
+}
+
+/* Button hover: a small lift, a soft accent glow and a lighter fill. Only for clickable elements. */
+a.feature-btn,
+a.team-badge,
+a.cta-partner-badge,
+#testimonials-show-more-btn,
+#community-showcase .community-explore {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
+}
+a.feature-btn:hover,
+a.team-badge:hover,
+a.cta-partner-badge:hover,
+#testimonials-show-more-btn:hover,
+#community-showcase .community-explore:hover,
+a.feature-btn:focus-visible,
+a.team-badge:focus-visible,
+a.cta-partner-badge:focus-visible,
+#testimonials-show-more-btn:focus-visible,
+#community-showcase .community-explore:focus-visible {
+  background: #8fdcea !important;
+  color: var(--cc4-ink) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 4px rgba(108, 204, 221, 0.25), 0 10px 24px rgba(0, 0, 0, 0.35) !important;
+}
+a.feature-btn:active,
+a.team-badge:active,
+a.cta-partner-badge:active,
+#testimonials-show-more-btn:active,
+#community-showcase .community-explore:active {
+  transform: translateY(0);
+  box-shadow: 0 0 0 3px rgba(108, 204, 221, 0.25), 0 4px 10px rgba(0, 0, 0, 0.35) !important;
+}
+/* Placeholders such as "Registration opens soon" are not clickable */
+span.feature-btn:hover,
+span.team-badge:hover {
+  background: var(--cc4-accent) !important;
+  cursor: default;
+}
+@media (prefers-reduced-motion: reduce) {
+  a.feature-btn:hover,
+  a.team-badge:hover,
+  a.cta-partner-badge:hover,
+  #testimonials-show-more-btn:hover,
+  #community-showcase .community-explore:hover {
+    transform: none;
+  }
+}
+
+/* Room for the button hover lift: content-visibility clips anything outside the section */
+#volunteer-section {
+  padding-top: 1rem;
+}
+
+/* Menu hover in the same light blue as the buttons */
+a.nav-link-minimal:hover,
+a.nav-link-minimal:focus-visible {
+  color: var(--cc4-accent) !important;
+}
+a.nav-link-minimal::after {
+  background: var(--cc4-accent) !important;
+}

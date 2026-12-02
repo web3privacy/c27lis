@@ -73,7 +73,7 @@
                 <a class="nav-link-minimal" href="./projects/">Projects</a>
               </div>
               <div class="m-1">
-                <a class="nav-link-minimal" href="./schedule/">Schedule</a>
+                <a class="nav-link-minimal" aria-disabled="true" style="opacity: 0.4; cursor: default; pointer-events: none">Schedule</a>
               </div>
               <div class="m-1" data-cc4-hidden>
                 <a class="nav-link-minimal" href="#partners"> Partners</a>
@@ -132,7 +132,7 @@
                 <a class="nav-link-minimal" href="./projects/">Projects</a>
               </div>
               <div class="mobile-nav-item">
-                <a class="nav-link-minimal" href="./schedule/">Schedule</a>
+                <a class="nav-link-minimal" aria-disabled="true" style="opacity: 0.4; cursor: default; pointer-events: none">Schedule</a>
               </div>
               <div class="mobile-nav-item" data-cc4-hidden>
                 <a class="nav-link-minimal" href="#partners">Partners</a>
@@ -969,7 +969,7 @@
         </style>
 
         <div class="community-carousel-shell">
-          <div class="community-headline">
+          <div class="community-headline cc4-plate-group">
             <h2 class="testimonials-title text-center">Build Privacy Together</h2>
             <p class="community-subtitle">
               Discover builders, researchers, activists, and organizations in our ecosystem.
@@ -1253,7 +1253,7 @@
 
     <div id="partner" class="mt-10 text-white px-4">
         <div class="text-center mt-15 mb-15">
-          <div class="cta-partner-badge">Community partners</div>
+          <h2 class="testimonials-title text-center">Community partners</h2>
         </div>
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mb-6">
           <div class="partner-item text-center items-center p-2">
@@ -1835,7 +1835,7 @@
       </div>
       <!-- Team Section -->
       <div class="team-showcase">
-        <div class="team-badge">Team of care</div>
+        <h2 class="testimonials-title text-center">Team of care</h2>
         <!-- Team Grid -->
         <div class="team-grid">
           <!-- Row 1 -->
@@ -1961,10 +1961,12 @@
           <!-- Header -->
           <div class="text-center mb-10">
             <div><a href="https://web3privacy.info/about/" target="_blank" class="team-badge">Together</a></div>
-            <h2 class="testimonials-title text-center">Volunteer with us</h2>
+            <div class="cc4-plate-group">
+              <h2 class="testimonials-title text-center">Volunteer with us</h2>
             <div class="cc4-glass-chip text-md md:text-xl text-white/80 font-dm-sans font-light">
               <p>Help host people exploring privacy, decentralization, and data autonomy in Lisbon.</p>
               <p>Our volunteers are heart of the Congress. You make it happen.</p>
+            </div>
             </div>
           </div>
           <div class="grid gap-8 mb-16 grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
@@ -2004,11 +2006,13 @@
           </div>
           <!-- Call to Action -->
           <div class="text-center">
+            <div class="cc4-plate-group cc4-apply">
             <p class="cc4-glass-chip text-md text-white/80 mb-8 max-w-4xl mx-auto font-dm-sans font-light">
               Welcoming newcomers and experienced contributors: privacy enthusiasts, activists, developers, journalists and legal allies.
             </p>
             <a href="https://tally.so/r/3lLqKo" class="team-badge" target="_blank"> Apply Now </a>
             <p class="cc4-glass-chip mt-4 text-sm text-white/80 font-dm-sans font-light">The first 20 approved volunteers will receive priority placement.</p>
+            </div>
           </div>
         </div>
       </section>
@@ -2016,8 +2020,8 @@
       <!-- Testimonials Section -->
       <div id="testimonials" class="testimonials-section">
         <div class="testimonials-container">
-          <div class="testimonials-header">
-            <div class="team-badge">Proof-of-activism</div>
+          <div class="testimonials-header cc4-plate-group">
+            <div class="cc4-kicker">Proof-of-activism</div>
             <h2 class="testimonials-title">Community of joy</h2>
           </div>
 
@@ -2614,7 +2618,7 @@
             <h4 class="footer-column-title">Collective</h4>
             <ul class="footer-links-list">
               <li><a href="#about" class="footer-link">Home</a></li>
-              <li><a href="./schedule/" class="footer-link">Schedule</a></li>
+              <li><a class="footer-link" aria-disabled="true" style="opacity: 0.4; cursor: default; pointer-events: none">Schedule</a></li>
               <li><a href="#tickets" class="footer-link">Register</a></li>
             </ul>
           </div>
