@@ -573,3 +573,78 @@ a.nav-link-minimal:focus-visible {
 a.nav-link-minimal::after {
   background: var(--cc4-accent) !important;
 }
+
+/* Theme block on phones and tablets: image and plate share the same width and do not overlap */
+@media (max-width: 1023px) {
+  div:has(> img[alt="2027 Theme"]) {
+    box-sizing: border-box;
+    padding: 0 1rem;
+  }
+  .cc4-glass.w-full {
+    box-sizing: border-box;
+    width: calc(100% - 2rem) !important;
+    margin: 1rem 1rem 0 !important;
+    padding: 2rem 1.25rem !important;
+    gap: 1.25rem !important;
+  }
+}
+@media (max-width: 1023px) {
+  /* use the full available width and show the whole slide without cropping */
+  div:has(> img[alt="2027 Theme"]) {
+    padding: 0;
+    aspect-ratio: auto !important;
+  }
+  img[alt="2027 Theme"] {
+    height: auto !important;
+  }
+  .cc4-glass.w-full {
+    width: 100% !important;
+    margin: 1rem 0 0 !important;
+  }
+}
+
+/* Team cards: names always take three lines of height so the @handle labels line up */
+.team-member .team-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.25;
+  min-height: 3.75em; /* three lines */
+  text-align: center;
+}
+.team-member .team-name {
+  margin-bottom: 0.75rem;
+}
+
+/* Community block on one grid: heading plate as wide as the cards, 1rem step everywhere */
+#community-showcase .community-headline.cc4-plate-group {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 0 1rem !important;
+}
+#community-showcase .community-carousel-wrap {
+  padding: 0 !important;
+}
+#community-showcase .community-slide-grid {
+  gap: 1rem !important;
+}
+#community-showcase .community-explore {
+  margin-top: 1rem !important;
+}
+@media (min-width: 1100px) {
+  #community-showcase .community-headline .community-subtitle {
+    text-align: center;
+  }
+}
+
+/* 2px of room so card borders are not clipped (rounding and hover lift); margins keep the 1rem step */
+#community-showcase .community-carousel-viewport {
+  padding: 2px 0;
+}
+#community-showcase .community-headline.cc4-plate-group {
+  margin-bottom: calc(1rem - 2px) !important;
+}
+#community-showcase .community-explore {
+  margin-top: calc(1rem - 2px) !important;
+}

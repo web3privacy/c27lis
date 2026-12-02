@@ -1,0 +1,150 @@
+/*
+ * Layout grid for the 2027 home page.
+ * TO ROLL BACK: remove the <link href="./grid.css"> line in index.html.
+ * One column width, one gutter, one gap, one corner radius.
+ */
+:root {
+  --grid-gutter: 24px;
+  --grid-gap: 16px;
+  --grid-radius: 20px;
+  --grid-width: min(1200px, calc(100vw - 2 * var(--grid-gutter) - 16px));
+}
+@media (max-width: 767px) {
+  :root {
+    --grid-gutter: 16px;
+    --grid-width: calc(100vw - 2 * var(--grid-gutter));
+  }
+}
+
+/* 1. Same column for every block */
+#about > div,
+div:has(> div > img[alt="2027 Theme"]),
+.stats-container,
+.feature-carousel .grid,
+#past-talks > div,
+#feedback > div,
+section#speakers:not([data-cc4-hidden]) .grid,
+#community-showcase .community-carousel-shell,
+.cta-partner-section,
+#partner > .grid,
+.grid.mt-6.mb-6,
+.team-grid,
+#volunteer-section .grid,
+.cc4-plate-group,
+#community-showcase .community-headline.cc4-plate-group,
+.testimonials-grid,
+.faq-container {
+  box-sizing: border-box !important;
+  width: var(--grid-width) !important;
+  max-width: none !important;
+  margin-left: calc(50% - var(--grid-width) / 2) !important;
+  margin-right: calc(50% - var(--grid-width) / 2) !important;
+}
+#about > div,
+#community-showcase .community-carousel-shell,
+.cta-partner-section {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+/* the community headline already sits inside the grid-wide shell */
+#community-showcase .community-headline.cc4-plate-group {
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+.cta-partner-container,
+.cta-partner-description {
+  width: 100% !important;
+  box-sizing: border-box;
+}
+
+/* Text blocks next to images reach the column edge */
+#about .cc4-glass,
+div:has(> div > img[alt="2027 Theme"]) > .cc4-glass {
+  max-width: none !important;
+  margin-right: 0 !important;
+}
+@media (min-width: 768px) {
+  #about .cc4-glass {
+    margin-left: var(--grid-gap) !important;
+  }
+}
+@media (max-width: 767px) {
+  #about .cc4-glass {
+    box-sizing: border-box;
+    width: 100%;
+    margin-left: 0 !important;
+  }
+}
+@media (min-width: 1024px) {
+  div:has(> div > img[alt="2027 Theme"]) {
+    gap: var(--grid-gap);
+    flex-wrap: nowrap;
+  }
+  div:has(> div > img[alt="2027 Theme"]) > .cc4-glass {
+    margin: 0 !important;
+  }
+  img[alt="2027 Theme"] {
+    border-radius: var(--grid-radius);
+  }
+}
+
+/* 2. Same gap between cards */
+.feature-carousel .grid,
+#past-talks > div,
+#past-talks > div > div,
+#feedback > div,
+section#speakers:not([data-cc4-hidden]) .grid,
+#partner > .grid,
+.grid.mt-6.mb-6,
+.team-grid,
+#volunteer-section .grid,
+.testimonials-grid {
+  gap: var(--grid-gap) !important;
+}
+.faq-item {
+  margin-bottom: var(--grid-gap);
+}
+
+/* 3. Same corner radius */
+.stats-container,
+.feature-carousel .grid > div,
+.cc4-glass,
+.cc4-plate-group,
+.faq-item,
+#feedback > div > *,
+#past-talks a.overflow-hidden,
+#about .overflow-hidden,
+.person-item,
+.partner-item,
+.testimonial-card,
+.team-member,
+#community-showcase .community-person-card,
+img[alt="2027 Theme"] {
+  border-radius: var(--grid-radius) !important;
+}
+
+div:has(> div > img[alt="2027 Theme"]) {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/*
+ * These two sections clip their content (content-visibility), so they must be
+ * at least as wide as the column inside them.
+ */
+#volunteer-section,
+#previous-events {
+  box-sizing: border-box !important;
+  width: var(--grid-width) !important;
+  max-width: none !important;
+  margin-left: calc(50% - var(--grid-width) / 2) !important;
+  margin-right: calc(50% - var(--grid-width) / 2) !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Text inside the photo cards */
+.person-item .pb-4.px-4 {
+  padding: 0 1.25rem 1.25rem;
+}
